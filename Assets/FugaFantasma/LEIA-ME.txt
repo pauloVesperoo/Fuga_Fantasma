@@ -1,0 +1,20 @@
+FUGA FANTASMA - PASSOS NO UNITY
+
+1. Espere o Unity terminar de importar/compilar os scripts.
+2. No menu superior, clique em:
+   Fuga Fantasma > Construir jogo completo
+3. Depois abra:
+   Assets/Scenes/Menu.unity
+4. Aperte Play.
+
+O jogo criado tem:
+- Tela de inicio: Menu
+- Fase demo: Demo
+- Fase principal: Fase1
+- Controles: espaco, clique do mouse ou toque
+- Pontuacao, obstaculos, game over e botao de reiniciar
+
+Se o menu "Fuga Fantasma" nao aparecer:
+- Clique em Assets > Refresh
+- Veja se o Console tem algum erro vermelho
+- Se ainda nao aparecer, feche e abra o projeto novamente
