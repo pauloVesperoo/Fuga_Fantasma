@@ -90,6 +90,7 @@ namespace FugaFantasma
         {
             body.linearVelocity = Vector2.zero;
             body.AddForce(Vector2.up * flapForce, ForceMode2D.Impulse);
+            AudioManager.Instance?.PlayFlap();
         }
 
         private bool WasFlapPressed()

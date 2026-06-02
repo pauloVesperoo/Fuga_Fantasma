@@ -22,6 +22,7 @@ namespace FugaFantasma
 
             collected = true;
             GameManager.Instance.AddScore();
+            AudioManager.Instance?.PlayCollect();
             gameObject.SetActive(false);
         }
     }

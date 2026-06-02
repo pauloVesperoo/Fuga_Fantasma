@@ -64,6 +64,7 @@ namespace FugaFantasma
             spawner.StopSpawning();
             gameOverPanel.SetActive(true);
             statusText.text = "Fim de jogo";
+            AudioManager.Instance?.PlayDeath(); 
         }
 
         public void RestartScene()
