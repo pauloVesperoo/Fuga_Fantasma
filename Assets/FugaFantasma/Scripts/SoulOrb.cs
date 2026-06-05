@@ -92,6 +92,7 @@ namespace FugaFantasma
             velocity.space = ParticleSystemSimulationSpace.Local;
             velocity.x = new ParticleSystem.MinMaxCurve(-0.18f, 0.18f);
             velocity.y = new ParticleSystem.MinMaxCurve(0.08f, 0.32f);
+            velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
 
             particlesRenderer.sortingOrder = 1;
             particlesRenderer.sharedMaterial = GetParticleMaterial();

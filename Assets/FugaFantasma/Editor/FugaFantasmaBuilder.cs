@@ -18,6 +18,12 @@ public static class FugaFantasmaBuilder
     private const string Generated = Root + "/Generated";
     private const string Prefabs = Root + "/Prefabs";
     private const string Scenes = "Assets/Scenes";
+    private const string AboutText =
+        "Fuga Fantasma e um jogo de reflexo em que um fantasminha precisa atravessar o cemiterio, coletar orbes e desviar dos obstaculos.\n\n" +
+        "Alunos:\n" +
+        "Paulo Vespero: 23.00607-2\n" +
+        "Fernanda Beatriz: 22.00368-0\n" +
+        "Rodrigo Toffoli: 23.00068-6";
 
     private static Font defaultFont;
     private static Sprite ghostSprite;
@@ -125,8 +131,16 @@ public static class FugaFantasmaBuilder
         Button faseButton = CreateButton(canvas.transform, "Jogar Fase", new Vector2(0f, -35f));
         UnityEventTools.AddPersistentListener(faseButton.onClick, mainMenu.PlayFase1);
 
-        Button exitButton = CreateButton(canvas.transform, "Sair", new Vector2(0f, -100f));
+        Button aboutButton = CreateButton(canvas.transform, "Sobre", new Vector2(0f, -100f));
+        UnityEventTools.AddPersistentListener(aboutButton.onClick, mainMenu.OpenAbout);
+
+        Button exitButton = CreateButton(canvas.transform, "Sair", new Vector2(0f, -165f));
         UnityEventTools.AddPersistentListener(exitButton.onClick, mainMenu.Quit);
+
+        GameObject aboutPanel = CreateAboutPanel(canvas.transform);
+        Button closeAbout = aboutPanel.transform.Find("FecharSobreButton").GetComponent<Button>();
+        UnityEventTools.AddPersistentListener(closeAbout.onClick, mainMenu.CloseAbout);
+        aboutPanel.SetActive(false);
 
         EditorSceneManager.SaveScene(scene, Scenes + "/Menu.unity");
     }
@@ -315,6 +329,31 @@ public static class FugaFantasmaBuilder
         primary.name = "PrimaryButton";
         Button secondary = CreateButton(panel.transform, secondaryLabel, new Vector2(0f, -62f));
         secondary.name = "SecondaryButton";
+        return panel;
+    }
+
+    private static GameObject CreateAboutPanel(Transform parent)
+    {
+        GameObject panel = new GameObject("SobrePanel");
+        panel.transform.SetParent(parent, false);
+        Image image = panel.AddComponent<Image>();
+        image.color = new Color32(9, 12, 24, 235);
+
+        RectTransform rect = panel.GetComponent<RectTransform>();
+        rect.sizeDelta = new Vector2(620f, 310f);
+        rect.anchoredPosition = Vector2.zero;
+
+        Text title = CreateText(panel.transform, "Sobre", new Vector2(0f, 112f), 28, TextAnchor.MiddleCenter, Color.white);
+        title.name = "SobreTitleText";
+        title.rectTransform.sizeDelta = new Vector2(560f, 42f);
+
+        Text about = CreateText(panel.transform, AboutText, new Vector2(0f, 18f), 18, TextAnchor.UpperCenter, new Color32(190, 232, 245, 255));
+        about.name = "SobreJogoText";
+        about.rectTransform.sizeDelta = new Vector2(540f, 155f);
+        about.resizeTextMinSize = 10;
+
+        Button close = CreateButton(panel.transform, "Fechar", new Vector2(0f, -112f));
+        close.name = "FecharSobreButton";
         return panel;
     }
 
