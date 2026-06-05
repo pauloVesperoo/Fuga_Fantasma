@@ -34,6 +34,55 @@ namespace FugaFantasma
             }
         }
 
+        public static void ApplyPhase(int phaseIndex)
+        {
+            Ensure();
+
+            GameObject root = GameObject.Find(MarkerName);
+
+            if (root == null)
+            {
+                return;
+            }
+
+            Color treeColor = new Color32(9, 12, 22, 210);
+            Color graveColor = new Color32(18, 23, 35, 190);
+            Color fogColor = new Color32(130, 213, 235, 70);
+            float fogScale = 1f;
+
+            if (phaseIndex == 1)
+            {
+                treeColor = new Color32(5, 19, 31, 230);
+                graveColor = new Color32(15, 36, 47, 210);
+                fogColor = new Color32(111, 238, 230, 115);
+                fogScale = 1.18f;
+            }
+            else if (phaseIndex >= 2)
+            {
+                treeColor = new Color32(20, 8, 31, 235);
+                graveColor = new Color32(38, 18, 54, 220);
+                fogColor = new Color32(196, 120, 255, 125);
+                fogScale = 1.32f;
+            }
+
+            foreach (SpriteRenderer renderer in root.GetComponentsInChildren<SpriteRenderer>())
+            {
+                if (renderer.name.StartsWith("ArvoreFundo"))
+                {
+                    renderer.color = treeColor;
+                }
+                else if (renderer.name.StartsWith("LapideFundo"))
+                {
+                    renderer.color = graveColor;
+                }
+                else if (renderer.name.StartsWith("Neblina"))
+                {
+                    renderer.color = fogColor;
+                    renderer.transform.localScale = new Vector3(2.2f * fogScale, 0.55f * fogScale, 1f);
+                }
+            }
+        }
+
         private static void Create(string name, Sprite sprite, Vector3 position, Vector3 scale, int sortingOrder, Transform parent)
         {
             GameObject obj = new GameObject(name);
