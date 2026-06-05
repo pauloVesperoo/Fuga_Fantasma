@@ -469,7 +469,8 @@ Transform:
   m_LocalPosition: {x: 5.5, y: 1.6654136, z: 3}
   m_LocalScale: {x: 0.15396121, y: 0.15396121, z: 0.15396121}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1890819072}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &377820307
@@ -1656,10 +1657,10 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -2690,7 +2691,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1705082641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2784,6 +2785,8 @@ MonoBehaviour:
   spawnInterval: 1.65
   obstacleSpeed: 3.65
   verticalRange: 1.65
+  speedIncreasePerOrb: 0.2
+  minSpawnInterval: 0.8
 --- !u!4 &1817247605
 Transform:
   m_ObjectHideFlags: 0
@@ -2883,12 +2886,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1890819070}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.15, y: 4.114047, z: 3}
-  m_LocalScale: {x: 0.17381956, y: 0.17381956, z: 0.17381956}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -8.768442, y: 15.904223, z: 0}
+  m_LocalScale: {x: 1.1289828, y: 1.1289828, z: 1.1289828}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 303244410}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1925126884
 GameObject:
@@ -3247,7 +3250,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2120706794
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3402,7 +3405,6 @@ SceneRoots:
   - {fileID: 377820309}
   - {fileID: 499045306}
   - {fileID: 390487544}
-  - {fileID: 1890819072}
   - {fileID: 303244410}
   - {fileID: 730083018}
   - {fileID: 1086651079}
